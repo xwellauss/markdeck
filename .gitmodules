@@ -1,0 +1,3 @@
+[submodule "subprojects/starlight"]
+	path = subprojects/starlight
+	url = git@github.com:xwellauss/starlight.git

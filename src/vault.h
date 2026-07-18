@@ -1,0 +1,4 @@
+#pragma once
+
+void vault_load(const char* vault_dir);
+void vault_destroy();

@@ -5,7 +5,6 @@
 typedef struct
 {
 	const char* name;
-	const char* buffer;
 
 	Lexer lexer;
 } MdFile;

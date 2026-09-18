@@ -21,6 +21,7 @@ static void update()
 
 static void build_ui()
 {
+	vault_render();
 }
 
 static void render()

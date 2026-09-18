@@ -5,6 +5,7 @@ markdeck_src = files(
   'main_scene.c',
   'vault.c',
   'md_file.c',
+  'parser/lexer.c'
 )
 
 markdeck_c_args = []

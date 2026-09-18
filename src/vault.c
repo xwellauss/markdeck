@@ -16,7 +16,6 @@ static void add_md_file(const char* filename)
 	arrpush(md_files, file);
 }
 
-
 void vault_load(const char* vault_dir)
 {
 	chdir(vault_dir);
@@ -24,6 +23,11 @@ void vault_load(const char* vault_dir)
 	add_md_file("test1.md");
 
 	chdir("..");
+}
+
+void vault_render()
+{
+	md_file_render(&md_files[0]);
 }
 
 void vault_destroy()

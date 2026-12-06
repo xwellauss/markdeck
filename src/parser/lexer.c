@@ -22,7 +22,9 @@ void lexer_tokenize(Lexer* lexer, const char* md_code)
 				str++;
 			}
 
-			str++;
+			if(*str == ' ') str++;
+
+			char* start = str;
 			
 			int k = 0;
 			while(*str != '\n' && *str != '\0')
@@ -33,7 +35,7 @@ void lexer_tokenize(Lexer* lexer, const char* md_code)
 
 			t->data = malloc(sizeof(char) * (k+1));
 
-			memcpy(t->data, (str-k), k);
+			memcpy(t->data, start, k);
 			t->data[k] = '\0';
 		}
 		else if(*str == '-' && *(str+1) == '-' && *(str+2) == '-')
@@ -44,8 +46,14 @@ void lexer_tokenize(Lexer* lexer, const char* md_code)
 
 			str += 3;
 		}
+		// else if(*str == '-')
+		// {
+		// 	Token* t = &lexer->tokens[lexer->token_count++];
+		//
+		// }
 		else // Kind of wrong, but okay for now
 		{
+			char* start = str;
 			Token* t = &lexer->tokens[lexer->token_count++];
 
 			t->type = T_TEXT;
@@ -58,11 +66,11 @@ void lexer_tokenize(Lexer* lexer, const char* md_code)
 			}
 
 			t->data = malloc(sizeof(char) * (k+1));
-			memcpy(t->data, (str-k), k);
+			memcpy(t->data, start, k);
 			t->data[k] = '\0';
 		}
 
-		if(*str == '\n')
+		if(*str == '\n' || *str == '\0')
 		{
 			str++;
 		}

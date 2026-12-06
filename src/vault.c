@@ -20,6 +20,8 @@ void vault_load(const char* vault_dir)
 {
 	chdir(vault_dir);
 
+	md_file_styles_init();
+
 	add_md_file("test1.md");
 
 	chdir("..");
